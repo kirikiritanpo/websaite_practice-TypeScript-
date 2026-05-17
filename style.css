@@ -1,0 +1,192 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+  background: #151515;
+  color: #f5f1e8;
+  font-family: "Noto Serif JP", serif;
+  overflow-x: hidden;
+}
+
+/* section1 */
+.hero{
+  height: 100vh;
+  background-image: url("images/sky.png");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.overlay{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(2px);
+}
+.main-title{
+  font-size: 5rem;
+  letter-spacing: 0.3rem;
+  z-index: 1;
+  animation: 2s ease;
+}
+.sub-title{
+  margin-top: 20px;
+  font-size: 3.2rem;
+  opacity: 0.8;
+  z-index: 1;
+  animation: fadeIn 3s ease;
+}
+
+/* section2 */
+.content{
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  padding: 120px 10%;
+  transform: translateY(100px);
+  transition: all 1.5s ease;
+}
+.content.show{
+  opacity: 1;
+  transform: translateY(0);
+}
+.content img{
+  width: 500px;
+  max-width: 100%;
+  border-radius: 10px;
+  filter: 
+  brightness(0.85)
+  sepia(0.15);
+}
+.text-block{
+  max-width: 500px;
+}
+.text-block h2{
+  font-size: 3rem;
+  margin-bottom: 30px;
+}
+.text-block p{
+  line-height: 2.4;
+  opacity: 0.8;
+}
+
+/* 左右反転 */
+.reverse{
+  flex-direction: row-reverse;
+}
+
+/* footer */
+.footer{
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.5;
+}
+
+/* Fade Animation */
+.fade-section{
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 
+    opacity 1.5s ease,
+    transform 1.5s ease;
+}
+.fade-section.show{
+  opacity:1;
+  transform:  translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px){
+  .content,
+  .reverse{
+    flex-direction: column;
+  }
+  .main-title{
+    font-size: 3rem;
+  }
+  .text-block h2{
+    font-size: 2rem;
+  }
+}
+
+/* KeyFrame */
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform: translateY(30px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* section4 */
+.shooting-section{
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.night-background{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    to bottom,
+    #04050d,
+    #0b1026,
+    #18275a
+  );
+}
+.night-content{
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 20px;
+}
+.stars{
+  position: absolute;
+  inset: 0;
+}
+.moon{
+  position: absolute;
+  top: 100px;
+  right: 100px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f8f6d0, #d7d3aa);
+  box-shadow: 0 0 80px rgba(255, 255, 220, 1);
+  filter: blur(1px);
+  opacity: 0.9;
+  mix-blend-mode: screen;
+}
+/* 流れ星 */
+.shooting-star{
+  position: absolute;
+  width: 180px;
+  height: 3px;
+  /* 光の尾 */
+  background: linear-gradient(to right, rgba(255,255,255,1),rgba(173,216,255,0.8) ,rgba(255,255,255,0));
+  border-radius: 999px;
+  opacity: 0;
+  transform: rotate(-25deg);
+  /* 発行 */
+  box-shadow: 
+  0 0 10px rgba(255, 255, 255, 0.8),
+  0 0 20px rgba(173, 216, 255, 0.6),
+  0 0 40px rgba(173, 216, 255, 0.3);
+  filter: blur(0.5px);
+}

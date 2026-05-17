@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>遠い夏の駅</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;500&display=swap"
+    rel="stylesheet">
+</head>
+<body>
+  <!-- section1 -->
+  <section class="hero fade-section">
+    <div class="overlay"></div>
+    <h1 class="main-title">
+      遠い夏の駅
+    </h1>
+    <p class="sub-title">
+      夕暮れの匂いだけが、まだの残っていた。
+    </p>
+  </section>
+
+  <!-- section2 -->
+  <section class="content fade-section">
+    <div class="text-block">
+      <h2>静かなホーム</h2>
+      <p>
+        誰もいないホームに、
+        古い扇風機の音だけが響いていた。
+      </p>
+    </div>
+    <img src="images/stationjpg.jpg" alt="駅">
+  </section>
+
+  <!-- section3 スクロールアニメーションを使用して画像と文字を-->
+   <section class="content reverse fade-section">
+    <img src="images/sky.png" alt="空">
+    <div class="text-block">
+      <h2>茜色</h2>
+      <p>
+        電車を待っていた時間よりも、
+        君を待っていた時間の方が長かった。
+      </p>
+    </div>
+   </section>
+
+   <!-- section4  GSAPを利用したJSアニメーション-->
+   <section class="content shooting-section fade-section">
+    <!-- 背景 -->
+    <div class="night-background">
+      <div class="stars"></div>
+      <div class="moon"></div>
+    </div>
+    <!-- 流星群 -->
+    <div class="night-content">  
+      <h2>流星群</h2>
+      <p>
+        消えていく光だけが、
+        夜の広さを教えてくれた。
+      </p>
+    </div>
+   </section>
+
+   <!-- footer -->
+   <footer class="footer">
+    <p>Summer Memories</p>
+   </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js">
+    </script>
+   <script type="module" src="dist/main.js"></script>
+</body>
+</html>
